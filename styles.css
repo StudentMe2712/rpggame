@@ -1,0 +1,19 @@
+:root { color-scheme: dark; }
+body {
+  margin: 0;
+  background: #0f1220;
+  color: #d9e2ff;
+  font-family: 'Courier New', monospace;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+}
+.game-shell { text-align: center; }
+canvas {
+  width: min(96vw, 1280px);
+  height: auto;
+  border: 4px solid #5f6b9e;
+  background: #000;
+  image-rendering: pixelated;
+}
+.hint { font-size: 12px; opacity: 0.8; }
