@@ -67,7 +67,7 @@ export class BattleSystem {
     if (player.mp < mpCost) { b.log.push('Недостаточно маны!'); return null; }
     player.mp -= mpCost;
     if (skill === 'Spark') {
-      let dmg = 8 + stats.atk + (this.items[player.equipment.charm]?.id === 'SparkCharm' ? 4 : 0);
+      let dmg = 8 + stats.atk + ((this.items[player.equipment.charm] && this.items[player.equipment.charm].id === 'SparkCharm') ? 4 : 0);
       b.enemy.hp -= dmg;
       if (chance(0.3)) b.enemy.status.burn = 2;
       b.log.push(`Spark: ${dmg} урона.`);

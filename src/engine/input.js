@@ -9,14 +9,16 @@ export class Input {
     this.held = new Set();
     this.pressed = new Set();
     window.addEventListener('keydown', (e) => {
-      const key = keyMap[e.key] || keyMap[e.key.toLowerCase?.()];
+      const k = (typeof e.key === 'string') ? e.key.toLowerCase() : '';
+      const key = keyMap[e.key] || keyMap[k];
       if (!key) return;
       e.preventDefault();
       if (!this.held.has(key)) this.pressed.add(key);
       this.held.add(key);
     });
     window.addEventListener('keyup', (e) => {
-      const key = keyMap[e.key] || keyMap[e.key.toLowerCase?.()];
+      const k = (typeof e.key === 'string') ? e.key.toLowerCase() : '';
+      const key = keyMap[e.key] || keyMap[k];
       if (key) this.held.delete(key);
     });
   }

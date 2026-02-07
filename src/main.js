@@ -21,7 +21,7 @@ function drawBootError(error) {
   renderer.panel(8, 8, 304, 82, 'Ошибка загрузки');
   renderer.text('Не удалось запустить игру.', 14, 26, '#ffd2d2');
   renderer.text('Проверьте запуск через static server.', 14, 38, '#ffd2d2');
-  renderer.text(String(error?.message || error).slice(0, 48), 14, 50, '#ffd2d2');
+  renderer.text(String((error && error.message) || error).slice(0, 48), 14, 50, '#ffd2d2');
 }
 
 async function loadJson(relPath) {
@@ -44,7 +44,7 @@ async function loadJson(relPath) {
     }
   }
 
-  throw new Error(`Failed to load ${relPath}: ${lastError?.message || 'unknown error'}`);
+  throw new Error(`Failed to load ${relPath}: ${(lastError && lastError.message) || 'unknown error'}`);
 }
 
 async function init() {
@@ -92,8 +92,8 @@ async function init() {
   const save = loadSave();
   if (save) {
     try {
-      player = { ...player, ...save.player, base: { ...player.base, ...(save.player?.base || {}) }, inventory: save.player?.inventory || player.inventory };
-      player.equipment = save.player?.equipment || player.equipment;
+      player = { ...player, ...save.player, base: { ...player.base, ...((save.player && save.player.base) || {}) }, inventory: (save.player && save.player.inventory) || player.inventory };
+      player.equipment = (save.player && save.player.equipment) || player.equipment;
       world.chestsOpened = save.chestsOpened || {};
       world.flags = save.flags || world.flags;
       world.restoreResources(save.resourcesCollected || {});
@@ -159,10 +159,10 @@ async function init() {
       if (input.wasPressed('inventory')) state = GameStates.INVENTORY;
       else if (input.wasPressed('questlog')) state = GameStates.QUESTLOG;
       const res = world.update(player, input, openNpcDialogue, trigger);
-      if (res?.battle) startBattle(res.battle);
+      if (res && res.battle) startBattle(res.battle);
     } else if (state === GameStates.DIALOGUE) {
       const node = dialogue.currentNode();
-      if (node?.choices) {
+      if (node && node.choices) {
         if (input.wasPressed('up')) dialogue.choose(-1);
         if (input.wasPressed('down')) dialogue.choose(1);
       }
@@ -176,14 +176,14 @@ async function init() {
       }
     } else if (state === GameStates.BATTLE) {
       const out = battle.input(input, player, stats);
-      if (out?.end === 'win') {
+      if (out && out.end === 'win') {
         gainXp(player, out.xp);
         trigger({ type: 'defeat', enemyId: out.enemyId });
         world.toast(out.log);
         battle.tickStatuses(player);
         state = GameStates.WORLD;
       }
-      if (out?.end === 'lose') {
+      if (out && out.end === 'lose') {
         player.hp = stats.maxHp;
         player.mp = stats.maxMp;
         player.mapId = 'village';
@@ -192,7 +192,7 @@ async function init() {
         world.toast('Вы очнулись в Бриаре.');
         state = GameStates.WORLD;
       }
-      if (out?.end === 'flee') state = GameStates.WORLD;
+      if (out && out.end === 'flee') state = GameStates.WORLD;
     } else if (state === GameStates.INVENTORY) {
       const ids = Object.keys(player.inventory);
       if (ids.length > 0) {
@@ -203,9 +203,9 @@ async function init() {
           const item = itemsById[id];
           if (!item) return;
           if (item.type === 'consumable') {
-            if (item.effect?.heal) player.hp = Math.min(stats.maxHp, player.hp + item.effect.heal);
-            if (item.effect?.restoreMp) player.mp = Math.min(stats.maxMp, player.mp + item.effect.restoreMp);
-            if (item.effect?.cure) delete player.status[item.effect.cure.toLowerCase()];
+            if (item.effect && item.effect.heal) player.hp = Math.min(stats.maxHp, player.hp + item.effect.heal);
+            if (item.effect && item.effect.restoreMp) player.mp = Math.min(stats.maxMp, player.mp + item.effect.restoreMp);
+            if (item.effect && item.effect.cure) delete player.status[item.effect.cure.toLowerCase()];
             removeItem(player.inventory, id, 1);
           }
           if (item.type === 'equipment') {

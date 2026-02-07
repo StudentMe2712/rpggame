@@ -20,7 +20,7 @@ export function drawInventory(r, player, itemsById, sel = 0) {
   r.panel(20, 12, 280, 156, 'Инвентарь');
   keys.forEach((id, i) => {
     const it = itemsById[id];
-    r.text(`${i === sel ? '>' : ' '} ${it?.name || id} x${player.inventory[id]}`, 28, 28 + i * 10);
+    r.text(`${i === sel ? '>' : ' '} ${(it && it.name) || id} x${player.inventory[id]}`, 28, 28 + i * 10);
   });
   r.text('E: использовать/экипировать, Esc: закрыть', 28, 162);
 }

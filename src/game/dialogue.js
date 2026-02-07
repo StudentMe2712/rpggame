@@ -16,7 +16,7 @@ export class DialogueSystem {
   }
   choose(delta) {
     const node = this.currentNode();
-    if (!node?.choices) return;
+    if (!node || !node.choices) return;
     this.choice = (this.choice + delta + node.choices.length) % node.choices.length;
   }
   advance() {

@@ -38,17 +38,17 @@ export class World {
 
     if (input.wasPressed('interact')) {
       const action = this.findInteraction(player);
-      if (action?.type === 'npc') {
+      if (action && action.type === 'npc') {
         triggerEvent({ type: 'talk', npcId: action.id });
         openDialogue(this.dialogues[action.dialogueId], action.id);
       }
-      if (action?.type === 'resource' && !action.collected) {
+      if (action && action.type === 'resource' && !action.collected) {
         action.collected = true;
         player.inventory[action.itemId] = (player.inventory[action.itemId] || 0) + 1;
         triggerEvent({ type: 'collect', itemId: action.itemId });
         this.toast(`Получено: ${action.itemId}`);
       }
-      if (action?.type === 'chest') {
+      if (action && action.type === 'chest') {
         if (this.chestsOpened[action.id]) this.toast('Сундук уже пуст.');
         else if (action.locked && !player.inventory.MayorKey) this.toast('Сундук заперт. Нужен ключ.');
         else {
@@ -59,17 +59,17 @@ export class World {
           this.toast(`В сундуке: ${action.reward}`);
         }
       }
-      if (action?.type === 'transition') {
+      if (action && action.type === 'transition') {
         player.mapId = action.toMap;
         player.x = action.toX;
         player.y = action.toY;
       }
-      if (action?.type === 'lever') {
+      if (action && action.type === 'lever') {
         this.flags.ruinsLever = true;
         this.toast('Слышен скрежет двери...');
       }
     }
-    if (this.encounterSteps > 80 && map.encounters?.length) {
+    if (this.encounterSteps > 80 && map.encounters && map.encounters.length) {
       this.encounterSteps = 0;
       if (Math.random() < 0.35) return { battle: pick(map.encounters) };
     }

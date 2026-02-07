@@ -21,8 +21,8 @@ export function computeStats(player, itemsById) {
     const mod = itemsById[eq].stats || {};
     for (const k of Object.keys(mod)) total[k] = (total[k] || 0) + mod[k];
   });
-  total.maxHp ??= player.base.maxHp;
-  total.maxMp ??= player.base.maxMp;
+  if (total.maxHp === undefined || total.maxHp === null) total.maxHp = player.base.maxHp;
+  if (total.maxMp === undefined || total.maxMp === null) total.maxMp = player.base.maxMp;
   player.hp = clamp(player.hp, 0, total.maxHp);
   player.mp = clamp(player.mp, 0, total.maxMp);
   return total;
