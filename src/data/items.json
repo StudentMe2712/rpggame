@@ -1,0 +1,14 @@
+[
+  {"id":"SmallPotion","name":"Малое зелье","type":"consumable","effect":{"heal":25}},
+  {"id":"ManaDraught","name":"Капля маны","type":"consumable","effect":{"restoreMp":15}},
+  {"id":"AntiMist","name":"Антитуман","type":"consumable","effect":{"cure":"Blind"}},
+  {"id":"LunarHerb","name":"Лунная трава","type":"material"},
+  {"id":"BitterMoss","name":"Горький мох","type":"material"},
+  {"id":"CrystalDust","name":"Кристальная пыль","type":"material"},
+  {"id":"RustySword","name":"Ржавый меч","type":"equipment","slot":"weapon","stats":{"atk":2}},
+  {"id":"ForestBow","name":"Лесной лук","type":"equipment","slot":"weapon","stats":{"atk":1,"spd":1}},
+  {"id":"HerbalCloak","name":"Травяной плащ","type":"equipment","slot":"armor","stats":{"def":1,"maxMp":5}},
+  {"id":"SparkCharm","name":"Искровой талисман","type":"equipment","slot":"charm","stats":{"maxMp":1}},
+  {"id":"MayorKey","name":"Ключ старосты","type":"quest"},
+  {"id":"MoonShard1","name":"Осколок Луны","type":"quest"}
+]

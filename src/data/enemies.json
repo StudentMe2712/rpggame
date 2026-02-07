@@ -1,0 +1,7 @@
+[
+  {"id":"AshWolf","name":"Пепельный Волк","hp":38,"atk":9,"def":3,"spd":7,"xp":18,"loot":[{"id":"BitterMoss","chance":0.6}]},
+  {"id":"MistSlime","name":"Туманная Слизь","hp":52,"atk":7,"def":5,"spd":3,"xp":16,"loot":[{"id":"CrystalDust","chance":0.5}]},
+  {"id":"PossessedRaven","name":"Одержимый Ворон","hp":34,"atk":8,"def":2,"spd":8,"xp":17,"loot":[{"id":"ManaDraught","chance":0.4}]},
+  {"id":"CorruptedDruid","name":"Порченый Друид","hp":68,"atk":11,"def":6,"spd":4,"xp":35,"loot":[{"id":"SparkCharm","chance":0.6}]},
+  {"id":"HeartOfMist","name":"Сердце Тумана","hp":120,"atk":13,"def":6,"spd":5,"xp":80,"loot":[{"id":"CrystalDust","chance":1.0}]}
+]
